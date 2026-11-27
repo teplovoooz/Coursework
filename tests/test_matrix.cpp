@@ -1,20 +1,27 @@
-#include "matrix.h"
+#include "../include/matrix.h"
 #include <cassert>
 #include <iostream>
+#include <string>
 
-void assert_equal(bool condition, const std::string& test_name) {
-    if (condition) {
+void assert_equal(bool condition, const std::string& test_name)
+{
+    if (condition)
+    {
         std::cout << "✓ " << test_name << "\n";
-    } else {
+    }
+    else
+    {
         std::cout << "✗ FAILED: " << test_name << "\n";
         throw std::runtime_error("Test failed: " + test_name);
     }
 }
 
-int main() {
+int main()
+{
     std::cout << "=== Тесты Matrix ===\n\n";
 
-    try {
+    try
+    {
         // Тест 1: Умножение матриц
         {
             Matrix A(2, 2, 26, {1, 2, 3, 4});
@@ -48,6 +55,29 @@ int main() {
         {
             Matrix A(3, 3, 26, {1, 2, 3, 0, 1, 4, 5, 6, 0});
             assert_equal(A.determinant() == 1, "Determinant 3x3");
+        }
+
+        {
+            Matrix scalar(1, 1, 26, {5});
+            assert_equal(scalar.inverse()(0, 0) == 21, "Inverse 1x1");
+
+            for (size_t size : {2, 3, 4, 5, 8})
+            {
+                Matrix A = Matrix::identity(size, 26);
+                A(0, 0) = 2;
+                A(0, 1) = 1;
+                A(1, 0) = 13;
+                const auto suffix = " (size " + std::to_string(size) + ")";
+                assert_equal(A.determinant() == 15, "Composite modulus determinant" + suffix);
+                Matrix inverse = A.inverse();
+                Matrix identity = Matrix::identity(size, 26);
+                assert_equal(A * inverse == identity && inverse * A == identity,
+                             "Composite modulus inverse" + suffix);
+
+                A(0, 1) = 0;
+                assert_equal(A.determinant() == 2 && !A.isInvertible(),
+                             "Nonunit determinant" + suffix);
+            }
         }
 
         // Тест 5: Проверка обратимости
@@ -172,7 +202,9 @@ int main() {
         std::cout << "\n=== Все тесты пройдены! ===\n";
         return 0;
 
-    } catch (const std::exception& e) {
+    }
+    catch (const std::exception& e)
+    {
         std::cerr << "\nОшибка при выполнении тестов: " << e.what() << "\n";
         return 1;
     }

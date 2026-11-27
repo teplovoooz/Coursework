@@ -6,7 +6,8 @@
 #include <stdexcept>
 #include <algorithm>
 
-class Matrix {
+class Matrix
+{
 public:
     using elem_t = long long;
 
@@ -18,9 +19,18 @@ public:
     static Matrix randomInvertible(size_t size, elem_t modulus, std::mt19937_64& rng, int max_attempts = 100);
 
     // Размеры
-    size_t rows() const { return rows_; }
-    size_t cols() const { return cols_; }
-    elem_t modulus() const { return modulus_; }
+    size_t rows() const
+    {
+        return rows_;
+    }
+    size_t cols() const
+    {
+        return cols_;
+    }
+    elem_t modulus() const
+    {
+        return modulus_;
+    }
 
     // Доступ к элементам
     elem_t& at(size_t i, size_t j);
@@ -52,11 +62,6 @@ private:
 
     // Нормализация элемента к диапазону [0, modulus_)
     elem_t normalize(elem_t x) const;
-
-    // Вспомогательные функции для вычисления определителя
-    elem_t determinant2x2(const Matrix& mat) const;
-    elem_t determinant3x3(const Matrix& mat) const;
-    elem_t determinantGeneral(Matrix mat) const;
 };
 
 // Утилиты
